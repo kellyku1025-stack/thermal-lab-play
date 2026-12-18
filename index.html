@@ -53,10 +53,15 @@ start.addEventListener("click", async () => {
     if (typeof Engine === "undefined") throw new Error("遊戲載入程式無法開啟。");
     const missing = Engine.getMissingFeatures({threads: false});
     if (missing.length) throw new Error("這個瀏覽器需要 WebGL 2.0 與 WebAssembly。");
-    const engine = new Engine(config);
-    await engine.startGame({onProgress(current, total) {
+    const pack = `${config.executable}.pck`;
+    // Request the updated pack instead of reusing the old browser cache entry.
+    const packUrl = `${pack}?build=check-in-${config.fileSizes[pack]}`;
+    config.fileSizes[packUrl] = config.fileSizes[pack];
+    const engine = new Engine({...config, onProgress(current, total) {
       if (total > 0) { progress.max = total; progress.value = current; }
     }});
+    await Promise.all([engine.init(), engine.preloadFile(packUrl, pack)]);
+    await engine.start({args: ["--main-pack", pack, ...config.args]});
     splash.hidden = true;
     document.getElementById("canvas").focus();
   } catch (error) {
