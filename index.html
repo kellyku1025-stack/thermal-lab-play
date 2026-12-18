@@ -60,7 +60,7 @@ start.addEventListener("click", async () => {
     const engine = new Engine({...config, onProgress(current, total) {
       if (total > 0) { progress.max = total; progress.value = current; }
     }});
-    await Promise.all([engine.init(), engine.preloadFile(packUrl, pack)]);
+    await Promise.all([engine.init(config.executable), engine.preloadFile(packUrl, pack)]);
     await engine.start({args: ["--main-pack", pack, ...config.args]});
     splash.hidden = true;
     document.getElementById("canvas").focus();
