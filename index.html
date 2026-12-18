@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffedc3">
-<title>推理熱線｜力與熱自然實驗室</title>
+<title>熱力四射推推推｜力與熱自然實驗室</title>
 <link rel="icon" href="data:,">
 <style>
 :root { font-family: system-ui, "Microsoft JhengHei", sans-serif; color: #203d38; background: #f7f2e6 }
@@ -25,11 +25,11 @@ progress { display: block; width: 100%; accent-color: #327d61 }
 
 </head>
 <body>
-<canvas id="canvas" aria-label="推理熱線遊戲畫面" tabindex="0">你的瀏覽器需要支援 HTML5 Canvas。</canvas>
+<canvas id="canvas" aria-label="熱力四射推推推遊戲畫面" tabindex="0">你的瀏覽器需要支援 HTML5 Canvas。</canvas>
 <div id="splash">
   <main>
     <p class="eyebrow">五年級自然 ／ 力與熱</p>
-    <h1>推理熱線</h1>
+    <h1>熱力四射推推推</h1>
     <p>答題打開實驗室，把力箱和熱箱推到測量區。</p>
     <button id="start" type="button">開始遊戲</button>
     <p id="status" role="status" aria-live="polite"></p>
@@ -43,7 +43,7 @@ const start = document.getElementById("start");
 const statusMessage = document.getElementById("status");
 const progress = document.getElementById("progress");
 const splash = document.getElementById("splash");
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16018956,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16018988,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 start.addEventListener("click", async () => {
   start.disabled = true;
   statusMessage.textContent = "正在載入實驗室…";
