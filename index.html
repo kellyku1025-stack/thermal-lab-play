@@ -11,7 +11,7 @@
 :root { font-family: "Huninn", "Microsoft JhengHei", sans-serif; color: #203d38; background: #f7f2e6 }
 body { position: fixed; inset: 0; margin: 0; overflow: hidden }
 canvas { position: fixed; top: 0; left: 0; display: block; outline: none; touch-action: none }
-#splash { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: #ffedc3 url("classroom.jpg") center / cover }
+#splash { position: fixed; inset: 0; display: grid; place-items: center; align-items: safe center; overflow: auto; padding: 20px; background: #ffedc3 url("classroom.jpg") center / cover }
 #splash[hidden], progress[hidden] { display: none }
 main { box-sizing: border-box; width: min(480px, 100%); padding: clamp(24px, 8vw, 44px); border-radius: 24px; background: #fff9e9; border: 8px solid #bf8d60; box-shadow: 0 10px 26px #633f2542 }
 @media (min-width: 860px) { main { transform: translateX(15vw) } }
@@ -69,7 +69,7 @@ const start = document.getElementById("start");
 const statusMessage = document.getElementById("status");
 const progress = document.getElementById("progress");
 const splash = document.getElementById("splash");
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16022780,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16023100,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const canvas = document.getElementById("canvas");
 const checkIn = document.getElementById("web-check-in");
 const checkInForm = checkIn.querySelector("form");
